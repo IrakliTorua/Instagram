@@ -1,0 +1,56 @@
+body {
+    font-family: 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+}
+
+.post-image {
+    height: 240px;
+    object-fit: cover;
+}
+
+.profile-thumb {
+    width: 60px;
+    height: 60px;
+    object-fit: cover;
+}
+
+.profile-large {
+    width: 120px;
+    height: 120px;
+    object-fit: cover;
+}
+
+.card {
+    border: none;
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.card-img-top {
+    border-bottom: 1px solid #eee;
+}
+
+.navbar-brand {
+    font-size: 1.4rem;
+}
+
+a {
+    color: #fd7e14;
+    text-decoration: none;
+}
+
+a:hover {
+    color: #e96b00;
+    text-decoration: underline;
+}
+
+.btn-warning {
+    background-color: #fd7e14;
+    border-color: #fd7e14;
+    color: white;
+}
+
+.btn-warning:hover {
+    background-color: #e96b00;
+    border-color: #e96b00;
+    color: white;
+}

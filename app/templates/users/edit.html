@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+
+{% block title %}რედაქტირება — {{ user.username }}{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-7">
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <h2 class="h4 mb-3"><i class="bi bi-pencil"></i> პროფილის რედაქტირება</h2>
+                <form method="POST" novalidate>
+                    {{ form.hidden_tag() }}
+                    <div class="mb-3">
+                        {{ form.username.label(class="form-label") }}
+                        {{ form.username(class="form-control") }}
+                        {% for e in form.username.errors %}<div class="text-danger small">{{ e }}</div>{% endfor %}
+                    </div>
+                    <div class="mb-3">
+                        {{ form.email.label(class="form-label") }}
+                        {{ form.email(class="form-control") }}
+                        {% for e in form.email.errors %}<div class="text-danger small">{{ e }}</div>{% endfor %}
+                    </div>
+                    <div class="mb-3">
+                        {{ form.bio.label(class="form-label") }}
+                        {{ form.bio(class="form-control", rows=3) }}
+                        {% for e in form.bio.errors %}<div class="text-danger small">{{ e }}</div>{% endfor %}
+                    </div>
+                    <div class="mb-3">
+                        {{ form.profile_image.label(class="form-label") }}
+                        {{ form.profile_image(class="form-control") }}
+                        {% for e in form.profile_image.errors %}<div class="text-danger small">{{ e }}</div>{% endfor %}
+                    </div>
+                    {{ form.submit(class="btn btn-warning") }}
+                    <a href="{{ url_for('users.profile', user_id=user.id) }}" class="btn btn-link">გაუქმება</a>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

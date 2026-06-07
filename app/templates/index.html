@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% from "_pagination.html" import render_pagination %}
+
+{% block title %}მთავარი — Flaskstagram{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h1 class="h3 mb-0">
+        {% if query %}
+            ძებნის შედეგი: <span class="text-muted">"{{ query }}"</span>
+        {% else %}
+            ბოლო პოსტები
+        {% endif %}
+    </h1>
+    <a href="{{ url_for('posts.create') }}" class="btn btn-warning">
+        <i class="bi bi-plus-square"></i> ახალი პოსტი
+    </a>
+</div>
+
+{% if posts %}
+<div class="row g-4">
+    {% for post in posts %}
+    <div class="col-md-6 col-lg-4">
+        <div class="card shadow-sm h-100">
+            <img src="{{ post.image_url }}" class="card-img-top post-image" alt="{{ post.title }}" onerror="this.src='https://via.placeholder.com/400x300?text=No+Image'">
+            <div class="card-body">
+                <h5 class="card-title">{{ post.title }}</h5>
+                <p class="card-text text-muted small">
+                    <i class="bi bi-person-circle"></i>
+                    <a href="{{ url_for('users.profile', user_id=post.author.id) }}">{{ post.author.username }}</a>
+                    · <i class="bi bi-calendar"></i> {{ post.created_at.strftime('%Y-%m-%d %H:%M') }}
+                </p>
+                <p class="card-text">{{ post.description[:120] }}{% if post.description|length > 120 %}…{% endif %}</p>
+            </div>
+            <div class="card-footer bg-white d-flex justify-content-between align-items-center">
+                <small class="text-muted">
+                    <i class="bi bi-heart-fill text-danger"></i> {{ post.like_count() }}
+                    <i class="bi bi-chat-dots ms-2"></i> {{ post.comment_count() }}
+                </small>
+                <a href="{{ url_for('posts.view', post_id=post.id) }}" class="btn btn-sm btn-outline-dark">სრულად</a>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+
+{{ render_pagination(pagination, 'main.index', {'q': query} if query else {}) }}
+{% else %}
+<div class="text-center py-5">
+    <i class="bi bi-camera display-1 text-muted"></i>
+    <p class="lead mt-3">პოსტი ვერ მოიძებნა.</p>
+    <a href="{{ url_for('posts.create') }}" class="btn btn-warning">პირველი პოსტის შექმნა</a>
+</div>
+{% endif %}
+{% endblock %}
